@@ -1,0 +1,46 @@
+# Base configuration, shared by dev and prod.
+# Never run this file alone: use the Makefile (make dev / make prod),
+# or pass it together with an override file:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  # Variables come from the .env file at the repo root (see .env.example).
+  db:
+    image: mysql:${MYSQL_VERSION}
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql # named volume -> data never ends up in the git repo
+    networks:
+      - internal
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      DATABASE_URL: "mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE}?serverVersion=${MYSQL_VERSION}&charset=utf8mb4"
+    depends_on:
+      - db
+    networks:
+      - internal
+      - leaseweb_external_net # Caddy reaches this container as "backend:80"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    networks:
+      - leaseweb_external_net # Caddy reaches this container as "frontend:4200"
+
+volumes:
+  db_data:
+
+networks:
+  internal:
+  leaseweb_external_net:
+    external: true # the network Caddy is already attached to
