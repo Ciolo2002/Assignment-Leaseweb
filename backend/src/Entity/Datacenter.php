@@ -7,6 +7,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: DatacenterRepository::class)]
+#[ORM\UniqueConstraint(name: 'unique_city_code', columns: ['city_id', 'code'])]
 class Datacenter
 {
     #[ORM\Id]

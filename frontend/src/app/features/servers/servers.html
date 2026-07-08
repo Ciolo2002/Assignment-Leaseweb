@@ -1,4 +1,61 @@
-<section class="placeholder">
-  <h1>Servers</h1>
-  <p>The server inventory will live here.</p>
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Servers</h1>
+      <p>
+        @if (count() !== null) {
+          {{ count() }} server{{ 1 === count() ? '' : 's' }} in the catalogue.
+        } @else {
+          Manage the server catalogue.
+        }
+      </p>
+    </div>
+
+    <div class="actions">
+      <label class="primary" [class.disabled]="importing()">
+        @if (importing()) {
+          <span class="spinner" aria-hidden="true"></span><span>Importing…</span>
+        } @else {
+          <span>Import from Excel</span>
+        }
+        <input
+          type="file"
+          accept=".xlsx"
+          (change)="onFileSelected($event)"
+          [disabled]="importing()"
+          hidden
+        />
+      </label>
+      <button type="button" class="danger" (click)="deleteAll()" [disabled]="deleting()">
+        {{ deleting() ? 'Deleting…' : 'Delete all servers' }}
+      </button>
+    </div>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="alert" role="alert">{{ errorMessage() }}</div>
+  }
+
+  @if (notice()) {
+    <div class="notice" role="status">{{ notice() }}</div>
+  }
+
+  @if (result(); as summary) {
+    <div class="notice" role="status">
+      <p class="summary">
+        Imported <strong>{{ summary.imported }}</strong>
+        server{{ 1 === summary.imported ? '' : 's' }}.
+        @if (summary.skipped > 0) {
+          <span class="skipped">{{ summary.skipped }} row{{ 1 === summary.skipped ? '' : 's' }} skipped.</span>
+        }
+      </p>
+      @if (summary.errors.length > 0) {
+        <ul class="errors">
+          @for (error of summary.errors; track $index) {
+            <li>{{ error }}</li>
+          }
+        </ul>
+      }
+    </div>
+  }
 </section>

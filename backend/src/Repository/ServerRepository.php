@@ -16,28 +16,15 @@ class ServerRepository extends ServiceEntityRepository
         parent::__construct($registry, Server::class);
     }
 
-    //    /**
-    //     * @return Server[] Returns an array of Server objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('s.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * Removes every server together with its disks and returns how many servers
+     * were deleted.
+     */
+    public function deleteAll(): int
+    {
+        $entityManager = $this->getEntityManager();
+        $entityManager->createQuery('DELETE FROM App\Entity\ServerDisk sd')->execute();
 
-    //    public function findOneBySomeField($value): ?Server
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return (int) $entityManager->createQuery('DELETE FROM App\Entity\Server s')->execute();
+    }
 }
