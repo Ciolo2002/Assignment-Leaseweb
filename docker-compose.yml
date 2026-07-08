@@ -4,7 +4,6 @@
 #   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 
 services:
-  # Variables come from the .env file at the repo root (see .env.example).
   db:
     image: mysql:${MYSQL_VERSION}
     restart: unless-stopped
@@ -14,7 +13,7 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
-      - db_data:/var/lib/mysql # named volume -> data never ends up in the git repo
+      - ./db_data:/var/lib/mysql
     networks:
       - internal
 

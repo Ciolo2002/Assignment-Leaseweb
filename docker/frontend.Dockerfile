@@ -5,13 +5,13 @@
 #   prod : nginx serving the build on port 4200 (same port Caddy expects),
 #          only built if "test" succeeded
 
-FROM node:22-bookworm-slim AS deps
+FROM node AS deps
 WORKDIR /app
 COPY frontend/package*.json ./
 RUN npm ci
 
 # ---------- DEV: code comes from a bind mount ----------
-FROM node:22-bookworm-slim AS dev
+FROM node AS dev
 WORKDIR /app
 EXPOSE 4200
 # host/port/allowedHosts are configured in angular.json by "make init"
@@ -39,7 +39,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---------- PROD: only built if TEST succeeded ----------
-FROM nginx:alpine AS prod
+FROM nginx AS prod
 # copying from "test" is what forces tests to pass before prod can build
 COPY --from=test /app/package.json /tmp/tests-passed
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf

@@ -18,3 +18,4 @@
 npm-debug.log*
 .DS_Store
 # DB data lives in a docker named volume (db_data), never in the repo
+db_data/

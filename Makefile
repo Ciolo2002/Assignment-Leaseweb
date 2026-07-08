@@ -28,7 +28,7 @@ init: init-backend init-frontend
 	@echo "Done. Now: git init && git add . && git commit -m 'initial scaffold'"
 
 init-backend:
-	@if [ -f backend/composer.json ]; then \
+	if [ -f "backend/composer.json" ] && [ -d "backend/vendor" ]; then \
 		echo "backend/ already scaffolded - skipping"; \
 	else \
 		docker run --rm -v $(PWD):/repo composer:2 sh -c "\
@@ -45,11 +45,11 @@ init-backend:
 init-frontend:
 	@test -f docker/jest.config.js -a -f docker/setup-jest.ts -a -f docker/patch-tsconfig.js \
 		|| { echo "ERROR: docker/ is out of date - copy jest.config.js, setup-jest.ts, patch-tsconfig.js into docker/"; exit 1; }
-	@if [ -f frontend/package.json ]; then \
+	@if [ -f "frontend/package.json" ] && [ -d "frontend/node_modules" ]; then \
 		echo "frontend/ already scaffolded - skipping"; \
 	else \
-		docker run --rm -v $(PWD):/repo node:22-bookworm-slim sh -c "\
-			npx -y @angular/cli@20 new frontend --directory /tmp/app --skip-git --defaults \
+		docker run --rm -v $(PWD):/repo node sh -c "\
+			npx -y @angular/cli new frontend --directory /tmp/app --skip-git --defaults \
 			&& cd /tmp/app \
 			&& cp /repo/docker/jest.config.js jest.config.js \
 			&& cp /repo/docker/setup-jest.ts setup-jest.ts \
@@ -58,7 +58,7 @@ init-frontend:
 			&& npm pkg set scripts.test=jest \
 			&& mkdir -p /repo/frontend && cp -a /tmp/app/. /repo/frontend/ \
 			&& chown -R $(UID):$(GID) /repo/frontend" \
-		&& docker run --rm -u $(UID):$(GID) -v $(PWD):/repo -w /repo node:22-bookworm-slim \
+		&& docker run --rm -u $(UID):$(GID) -v $(PWD):/repo -w /repo node \
 			sh -c "node docker/patch-angular.js && node docker/patch-tsconfig.js"; \
 	fi
 
