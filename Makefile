@@ -63,7 +63,7 @@ init-frontend:
 	fi
 
 dev: .env
-	$(COMPOSE_DEV) up --build
+	$(COMPOSE_DEV) up -d --build
 
 # Tests are baked into the prod image builds (docker/*.Dockerfile, stage "test"):
 # if any test fails, the build fails and nothing is started.

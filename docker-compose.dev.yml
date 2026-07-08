@@ -15,3 +15,7 @@ services:
       target: dev
     volumes:
       - ./frontend:/app
+
+  db:
+    ports:
+      - "3306:3306" # Expose MySQL port for local development
