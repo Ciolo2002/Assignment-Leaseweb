@@ -1,6 +1,7 @@
 # Symfony
 /backend/vendor/
 /backend/var/
+/backend/.env*
 /backend/.env.local
 /backend/.env.local.php
 /backend/.env.*.local
@@ -19,3 +20,5 @@ npm-debug.log*
 .DS_Store
 # DB data lives in a docker named volume (db_data), never in the repo
 db_data/
+.claude/
+.idea

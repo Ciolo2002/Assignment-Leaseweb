@@ -14,6 +14,12 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
         /etc/apache2/sites-available/000-default.conf /etc/apache2/apache2.conf
+# Route every request (any HTTP method, incl. the CORS preflight OPTIONS) to
+# Symfony's front controller. Without this Apache answers OPTIONS itself with a
+# bare "Allow" header and the app's CorsListener never runs.
+RUN printf '<Directory %s>\n    AllowOverride None\n    Require all granted\n    FallbackResource /index.php\n</Directory>\n' "$APACHE_DOCUMENT_ROOT" \
+        > /etc/apache2/conf-available/symfony.conf \
+    && a2enconf symfony
 WORKDIR /var/www/html
 
 # ---------- DEV: code comes from a bind mount ----------

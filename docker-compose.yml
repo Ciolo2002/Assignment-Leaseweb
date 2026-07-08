@@ -6,7 +6,7 @@
 services:
   db:
     image: mysql:${MYSQL_VERSION}
-    restart: unless-stopped
+    restart: always
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -23,6 +23,7 @@ services:
       dockerfile: docker/backend.Dockerfile
     environment:
       DATABASE_URL: "mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE}?serverVersion=${MYSQL_VERSION}&charset=utf8mb4"
+    restart: always
     depends_on:
       - db
     networks:
@@ -33,6 +34,7 @@ services:
     build:
       context: .
       dockerfile: docker/frontend.Dockerfile
+    restart: always
     networks:
       - leaseweb_external_net # Caddy reaches this container as "frontend:4200"
 
