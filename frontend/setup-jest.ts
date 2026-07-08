@@ -1,7 +1,5 @@
 // Copied into frontend/ by "make setup-jest".
-// If your app is zoneless, swap for:
-//   import { setupZonelessTestEnv } from 'jest-preset-angular/setup-env/zoneless';
-//   setupZonelessTestEnv();
-import { setupZoneTestEnv } from 'jest-preset-angular/setup-env/zone';
+// The app runs zoneless (no zone.js dependency), so the test env must match.
+import { setupZonelessTestEnv } from 'jest-preset-angular/setup-env/zoneless';
 
-setupZoneTestEnv();
+setupZonelessTestEnv();
