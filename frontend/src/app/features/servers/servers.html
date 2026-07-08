@@ -59,6 +59,12 @@
     </div>
   }
 
+  <app-server-filters
+    [diskTypeOptions]="diskTypes()"
+    [datacenterOptions]="datacenters()"
+    (filtersChange)="onFiltersChange($event)"
+  />
+
   <div class="toolbar">
     <span class="toolbar-info">
       @if (total() > 0) {

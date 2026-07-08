@@ -5,16 +5,21 @@ namespace App\Server;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * The optional, AND-combined criteria the server list endpoint accepts.
+ * The optional, AND-combined criteria the server list endpoint accepts. Storage
+ * is a range; RAM and disk type are sets matched with OR; datacenter is a single
+ * value.
  */
 final readonly class ServerFilter
 {
+    /**
+     * @param int[]    $ramValues
+     * @param string[] $diskTypes
+     */
     public function __construct(
         public ?int $storageMinGb = null,
         public ?int $storageMaxGb = null,
-        public ?int $ramMinGb = null,
-        public ?int $ramMaxGb = null,
-        public ?string $diskType = null,
+        public array $ramValues = [],
+        public array $diskTypes = [],
         public ?int $datacenterId = null,
     ) {
     }
@@ -26,9 +31,8 @@ final readonly class ServerFilter
         return new self(
             self::int($query->get('storageMin')),
             self::int($query->get('storageMax')),
-            self::int($query->get('ramMin')),
-            self::int($query->get('ramMax')),
-            self::string($query->get('diskType')),
+            self::intList($query->get('ram')),
+            self::stringList($query->get('diskType')),
             self::int($query->get('datacenter')),
         );
     }
@@ -38,10 +42,41 @@ final readonly class ServerFilter
         return is_numeric($value) ? (int) $value : null;
     }
 
-    private static function string(mixed $value): ?string
+    /**
+     * @return int[]
+     */
+    private static function intList(mixed $value): array
     {
-        $value = is_string($value) ? trim($value) : '';
+        $values = [];
 
-        return '' !== $value ? $value : null;
+        foreach (self::stringList($value) as $item) {
+            if (is_numeric($item)) {
+                $values[] = (int) $item;
+            }
+        }
+
+        return $values;
+    }
+
+    /**
+     * @return string[]
+     */
+    private static function stringList(mixed $value): array
+    {
+        if (!is_string($value) || '' === trim($value)) {
+            return [];
+        }
+
+        $items = [];
+
+        foreach (explode(',', $value) as $part) {
+            $part = trim($part);
+
+            if ('' !== $part) {
+                $items[] = $part;
+            }
+        }
+
+        return $items;
     }
 }

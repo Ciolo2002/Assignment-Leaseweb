@@ -16,28 +16,17 @@ class DiskRepository extends ServiceEntityRepository
         parent::__construct($registry, Disk::class);
     }
 
-    //    /**
-    //     * @return Disk[] Returns an array of Disk objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('d')
-    //            ->andWhere('d.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('d.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * @return string[]
+     */
+    public function findAllNames(): array
+    {
+        $rows = $this->createQueryBuilder('d')
+            ->select('d.name')
+            ->orderBy('d.name', 'ASC')
+            ->getQuery()
+            ->getScalarResult();
 
-    //    public function findOneBySomeField($value): ?Disk
-    //    {
-    //        return $this->createQueryBuilder('d')
-    //            ->andWhere('d.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return array_column($rows, 'name');
+    }
 }

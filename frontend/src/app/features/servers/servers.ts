@@ -1,10 +1,20 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 
-import { DeleteResult, ImportResult, ServerCard, ServersService } from './servers.service';
+import { ServerFilters } from './server-filters';
+import {
+  DatacenterOption,
+  DeleteResult,
+  EMPTY_SERVER_FILTER,
+  ImportResult,
+  ServerCard,
+  ServerFilterValue,
+  ServersService,
+} from './servers.service';
 
 @Component({
   selector: 'app-servers',
+  imports: [ServerFilters],
   templateUrl: './servers.html',
   styleUrl: './servers.css',
 })
@@ -26,8 +36,19 @@ export class Servers {
   protected readonly totalPages = signal(0);
   protected readonly pageSizes = [10, 20, 50, 100];
 
+  protected readonly diskTypes = signal<string[]>([]);
+  protected readonly datacenters = signal<DatacenterOption[]>([]);
+  protected readonly filters = signal<ServerFilterValue>(EMPTY_SERVER_FILTER);
+
   constructor() {
+    this.loadOptions();
     this.reload();
+  }
+
+  protected onFiltersChange(value: ServerFilterValue): void {
+    this.filters.set(value);
+    this.page.set(1);
+    this.loadServers();
   }
 
   protected onFileSelected(event: Event): void {
@@ -93,9 +114,20 @@ export class Servers {
     this.loadServers();
   }
 
+  private loadOptions(): void {
+    this.service.diskTypes().subscribe({
+      next: (types) => this.diskTypes.set(types),
+      error: () => this.diskTypes.set([]),
+    });
+    this.service.datacenters().subscribe({
+      next: (datacenters) => this.datacenters.set(datacenters),
+      error: () => this.datacenters.set([]),
+    });
+  }
+
   private loadServers(): void {
     this.listLoading.set(true);
-    this.service.list(this.page(), this.pageSize()).subscribe({
+    this.service.list(this.page(), this.pageSize(), this.filters()).subscribe({
       next: (result) => {
         this.servers.set(result.data);
         this.total.set(result.pagination.total);
@@ -128,6 +160,7 @@ export class Servers {
         this.importing.set(false);
         this.result.set(result);
         this.page.set(1);
+        this.loadOptions();
         this.reload();
       },
       error: (error: HttpErrorResponse) => {

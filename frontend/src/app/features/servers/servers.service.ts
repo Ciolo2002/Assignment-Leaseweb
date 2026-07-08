@@ -46,13 +46,50 @@ export interface ServerPage {
   pagination: Pagination;
 }
 
+export interface DatacenterOption {
+  id: number;
+  label: string;
+}
+
+export interface ServerFilterValue {
+  storageMin: number | null;
+  storageMax: number | null;
+  ram: number[];
+  diskTypes: string[];
+  datacenterId: number | null;
+}
+
+export const EMPTY_SERVER_FILTER: ServerFilterValue = {
+  storageMin: null,
+  storageMax: null,
+  ram: [],
+  diskTypes: [],
+  datacenterId: null,
+};
+
 @Injectable({ providedIn: 'root' })
 export class ServersService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.apiUrl}/api/servers`;
 
-  list(page: number, pageSize: number): Observable<ServerPage> {
-    const params = new HttpParams().set('page', page).set('pageSize', pageSize);
+  list(page: number, pageSize: number, filters: ServerFilterValue): Observable<ServerPage> {
+    let params = new HttpParams().set('page', page).set('pageSize', pageSize);
+
+    if (filters.storageMin !== null) {
+      params = params.set('storageMin', filters.storageMin);
+    }
+    if (filters.storageMax !== null) {
+      params = params.set('storageMax', filters.storageMax);
+    }
+    if (filters.ram.length > 0) {
+      params = params.set('ram', filters.ram.join(','));
+    }
+    if (filters.diskTypes.length > 0) {
+      params = params.set('diskType', filters.diskTypes.join(','));
+    }
+    if (filters.datacenterId !== null) {
+      params = params.set('datacenter', filters.datacenterId);
+    }
 
     return this.http.get<ServerPage>(this.baseUrl, { params });
   }
@@ -70,5 +107,13 @@ export class ServersService {
     form.append('file', file);
 
     return this.http.post<ImportResult>(`${this.baseUrl}/import`, form);
+  }
+
+  diskTypes(): Observable<string[]> {
+    return this.http.get<string[]>(`${environment.apiUrl}/api/disk-types`);
+  }
+
+  datacenters(): Observable<DatacenterOption[]> {
+    return this.http.get<DatacenterOption[]>(`${environment.apiUrl}/api/datacenters`);
   }
 }

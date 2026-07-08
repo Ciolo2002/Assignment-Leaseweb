@@ -16,28 +16,17 @@ class DatacenterRepository extends ServiceEntityRepository
         parent::__construct($registry, Datacenter::class);
     }
 
-    //    /**
-    //     * @return Datacenter[] Returns an array of Datacenter objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('d')
-    //            ->andWhere('d.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('d.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Datacenter
-    //    {
-    //        return $this->createQueryBuilder('d')
-    //            ->andWhere('d.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /**
+     * @return Datacenter[]
+     */
+    public function findAllOrdered(): array
+    {
+        return $this->createQueryBuilder('d')
+            ->addSelect('city')
+            ->join('d.city', 'city')
+            ->orderBy('city.name', 'ASC')
+            ->addOrderBy('d.code', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

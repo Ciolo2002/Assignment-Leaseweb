@@ -62,28 +62,26 @@ class ServerRepository extends ServiceEntityRepository
 
     private function applyFilters(QueryBuilder $queryBuilder, ServerFilter $filter): void
     {
-        if (null !== $filter->storageMinGb || null !== $filter->storageMaxGb) {
-            $totalStorage = '(SELECT COALESCE(SUM(fd.quantity * fd.capacity), 0) FROM App\Entity\ServerDisk fd WHERE fd.server = s)';
+        $totalStorage = static fn (string $alias): string => sprintf(
+            '(SELECT COALESCE(SUM(%1$s.quantity * %1$s.capacity), 0) FROM App\Entity\ServerDisk %1$s WHERE %1$s.server = s)',
+            $alias,
+        );
 
-            if (null !== $filter->storageMinGb) {
-                $queryBuilder->andWhere($totalStorage.' >= :storageMin')->setParameter('storageMin', $filter->storageMinGb);
-            }
-            if (null !== $filter->storageMaxGb) {
-                $queryBuilder->andWhere($totalStorage.' <= :storageMax')->setParameter('storageMax', $filter->storageMaxGb);
-            }
+        if (null !== $filter->storageMinGb) {
+            $queryBuilder->andWhere($totalStorage('fdmin').' >= :storageMin')->setParameter('storageMin', $filter->storageMinGb);
+        }
+        if (null !== $filter->storageMaxGb) {
+            $queryBuilder->andWhere($totalStorage('fdmax').' <= :storageMax')->setParameter('storageMax', $filter->storageMaxGb);
         }
 
-        if (null !== $filter->ramMinGb) {
-            $queryBuilder->andWhere('s.ram_capacity >= :ramMin')->setParameter('ramMin', $filter->ramMinGb);
-        }
-        if (null !== $filter->ramMaxGb) {
-            $queryBuilder->andWhere('s.ram_capacity <= :ramMax')->setParameter('ramMax', $filter->ramMaxGb);
+        if ([] !== $filter->ramValues) {
+            $queryBuilder->andWhere('s.ram_capacity IN (:ramValues)')->setParameter('ramValues', $filter->ramValues);
         }
 
-        if (null !== $filter->diskType) {
+        if ([] !== $filter->diskTypes) {
             $queryBuilder
-                ->andWhere('EXISTS (SELECT fdt.id FROM App\Entity\ServerDisk fdt JOIN fdt.disk fdisk WHERE fdt.server = s AND fdisk.name = :diskType)')
-                ->setParameter('diskType', $filter->diskType);
+                ->andWhere('EXISTS (SELECT fdt.id FROM App\Entity\ServerDisk fdt JOIN fdt.disk fdisk WHERE fdt.server = s AND fdisk.name IN (:diskTypes))')
+                ->setParameter('diskTypes', $filter->diskTypes);
         }
 
         if (null !== $filter->datacenterId) {

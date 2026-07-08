@@ -1,0 +1,99 @@
+<section class="filters">
+  <div class="filters-head">
+    <h2>Filters</h2>
+    <button type="button" class="reset" (click)="reset()">Reset</button>
+  </div>
+
+  <div class="filter filter-storage">
+    <div class="filter-label">
+      <span>Storage</span>
+      <span class="range-value">
+        {{ formatStorage(storageSteps[minIndex()]) }} – {{ formatStorage(storageSteps[maxIndex()]) }}
+      </span>
+    </div>
+    <div class="slider">
+      <div class="slider-track"></div>
+      <div class="slider-fill" [style.left.%]="fillLeft()" [style.right.%]="fillRight()"></div>
+      <input
+        type="range"
+        min="0"
+        [max]="storageSteps.length - 1"
+        step="1"
+        [value]="minIndex()"
+        (input)="onMinInput($event)"
+        (change)="commit()"
+        aria-label="Minimum storage"
+      />
+      <input
+        type="range"
+        min="0"
+        [max]="storageSteps.length - 1"
+        step="1"
+        [value]="maxIndex()"
+        (input)="onMaxInput($event)"
+        (change)="commit()"
+        aria-label="Maximum storage"
+      />
+    </div>
+    <div class="slider-ends">
+      <span>{{ formatStorage(storageSteps[0]) }}</span>
+      <span>{{ formatStorage(storageSteps[storageSteps.length - 1]) }}</span>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <div class="filter">
+      <div class="filter-label"><span>RAM</span></div>
+      <div class="chips">
+        @for (ram of ramOptions; track ram) {
+          <label class="chip" [class.chip-active]="selectedRam().includes(ram)">
+            <input type="checkbox" [checked]="selectedRam().includes(ram)" (change)="toggleRam(ram)" />
+            {{ ram }} GB
+          </label>
+        }
+      </div>
+    </div>
+
+    <div class="filter">
+      <div class="filter-label"><span>Hard disk type</span></div>
+      <div class="multiselect">
+        <button type="button" class="control multiselect-control" (click)="toggleDiskTypesOpen()">
+          @if (selectedDiskTypes().length === 0) {
+            <span class="placeholder">All types</span>
+          } @else {
+            <span class="tags">
+              @for (type of selectedDiskTypes(); track type) {
+                <span class="tag">
+                  {{ type }}
+                  <span class="tag-remove" (click)="removeDiskType(type, $event)">×</span>
+                </span>
+              }
+            </span>
+          }
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        @if (diskTypesOpen()) {
+          <div class="backdrop" (click)="closeDiskTypes()"></div>
+          <div class="multiselect-panel">
+            @for (type of diskTypeOptions(); track type) {
+              <label class="option">
+                <input type="checkbox" [checked]="selectedDiskTypes().includes(type)" (change)="toggleDiskType(type)" />
+                <span>{{ type }}</span>
+              </label>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="filter">
+      <label class="filter-label" for="datacenter"><span>Location</span></label>
+      <select id="datacenter" class="control" (change)="onDatacenterChange($event)">
+        <option value="">All locations</option>
+        @for (option of datacenterOptions(); track option.id) {
+          <option [value]="option.id" [selected]="datacenterId() === option.id">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+</section>
