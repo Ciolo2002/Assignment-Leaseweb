@@ -10,7 +10,7 @@
 }
 
 .page {
-  max-width: 860px;
+  max-width: 960px;
 }
 
 .page-head {
@@ -19,7 +19,7 @@
   justify-content: space-between;
   gap: 1.5rem;
   flex-wrap: wrap;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .page-head h1 {
@@ -119,8 +119,160 @@
   font-size: 0.85rem;
 }
 
-.errors li {
-  margin-bottom: 0.25rem;
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.toolbar-info {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.page-size select {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.card-main {
+  min-width: 0;
+}
+
+.card-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  margin: 0;
+}
+
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.spec dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.spec dd {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.disk + .disk::before {
+  content: '·';
+  margin: 0 0.4rem;
+  color: var(--muted);
+}
+
+.total {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.card-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.price-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pager button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.pager button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pager button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pager-status {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .spinner {
@@ -135,5 +287,16 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 620px) {
+  .card {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .card-price {
+    align-items: flex-start;
   }
 }

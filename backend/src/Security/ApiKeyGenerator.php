@@ -9,7 +9,7 @@ namespace App\Security;
  */
 final class ApiKeyGenerator
 {
-    private const PREFIX = 'lsw_';
+    public const PREFIX = 'lsw_';
     private const PREFIX_LENGTH = 12;
     private const RANDOM_BYTES = 32;
 

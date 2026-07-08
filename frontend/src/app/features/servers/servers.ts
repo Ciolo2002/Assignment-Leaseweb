@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 
-import { DeleteResult, ImportResult, ServersService } from './servers.service';
+import { DeleteResult, ImportResult, ServerCard, ServersService } from './servers.service';
 
 @Component({
   selector: 'app-servers',
@@ -18,8 +18,16 @@ export class Servers {
   protected readonly notice = signal<string | null>(null);
   protected readonly result = signal<ImportResult | null>(null);
 
+  protected readonly servers = signal<ServerCard[]>([]);
+  protected readonly listLoading = signal(false);
+  protected readonly page = signal(1);
+  protected readonly pageSize = signal(20);
+  protected readonly total = signal(0);
+  protected readonly totalPages = signal(0);
+  protected readonly pageSizes = [10, 20, 50, 100];
+
   constructor() {
-    this.loadCount();
+    this.reload();
   }
 
   protected onFileSelected(event: Event): void {
@@ -46,12 +54,65 @@ export class Servers {
       next: (response: DeleteResult) => {
         this.deleting.set(false);
         this.notice.set(`Deleted ${response.deleted} server${1 === response.deleted ? '' : 's'}.`);
-        this.loadCount();
+        this.page.set(1);
+        this.reload();
       },
       error: (error: HttpErrorResponse) => {
         this.deleting.set(false);
         this.errorMessage.set(this.describeError(error));
       },
+    });
+  }
+
+  protected onPageSizeChange(event: Event): void {
+    this.pageSize.set(Number((event.target as HTMLSelectElement).value));
+    this.page.set(1);
+    this.loadServers();
+  }
+
+  protected goToPage(page: number): void {
+    if (page < 1 || (this.totalPages() > 0 && page > this.totalPages()) || page === this.page()) {
+      return;
+    }
+    this.page.set(page);
+    this.loadServers();
+  }
+
+  protected formatCapacity(gb: number): string {
+    return gb >= 1000 && 0 === gb % 1000 ? `${gb / 1000} TB` : `${gb} GB`;
+  }
+
+  protected locationLabel(server: ServerCard): string {
+    const code = String(server.datacenter.code).padStart(2, '0');
+
+    return `${server.datacenter.city.name} · ${server.datacenter.city.code}-${code}`;
+  }
+
+  private reload(): void {
+    this.loadCount();
+    this.loadServers();
+  }
+
+  private loadServers(): void {
+    this.listLoading.set(true);
+    this.service.list(this.page(), this.pageSize()).subscribe({
+      next: (result) => {
+        this.servers.set(result.data);
+        this.total.set(result.pagination.total);
+        this.totalPages.set(result.pagination.totalPages);
+        this.listLoading.set(false);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.listLoading.set(false);
+        this.errorMessage.set(this.describeError(error));
+      },
+    });
+  }
+
+  private loadCount(): void {
+    this.service.count().subscribe({
+      next: (response) => this.count.set(response.count),
+      error: () => this.count.set(null),
     });
   }
 
@@ -66,19 +127,13 @@ export class Servers {
       next: (result) => {
         this.importing.set(false);
         this.result.set(result);
-        this.loadCount();
+        this.page.set(1);
+        this.reload();
       },
       error: (error: HttpErrorResponse) => {
         this.importing.set(false);
         this.errorMessage.set(this.describeError(error));
       },
-    });
-  }
-
-  private loadCount(): void {
-    this.service.count().subscribe({
-      next: (response) => this.count.set(response.count),
-      error: () => this.count.set(null),
     });
   }
 
@@ -95,7 +150,7 @@ export class Servers {
       case 401:
         return 'Your session has expired. Please sign in again.';
       case 422:
-        return error.error?.message ?? 'The file could not be processed.';
+        return error.error?.message ?? 'The request could not be processed.';
       default:
         return 'Something went wrong. Please try again.';
     }

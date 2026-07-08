@@ -30,7 +30,10 @@ class JwtAuthenticator extends AbstractAuthenticator implements AuthenticationEn
             return false;
         }
 
-        return str_starts_with((string) $request->headers->get('Authorization', ''), 'Bearer ');
+        $header = (string) $request->headers->get('Authorization', '');
+
+        // API keys are bearer tokens too; ApiKeyAuthenticator handles those.
+        return str_starts_with($header, 'Bearer ') && !str_starts_with($header, 'Bearer '.ApiKeyGenerator::PREFIX);
     }
 
     public function authenticate(Request $request): Passport

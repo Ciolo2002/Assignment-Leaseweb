@@ -58,4 +58,67 @@
       }
     </div>
   }
+
+  <div class="toolbar">
+    <span class="toolbar-info">
+      @if (total() > 0) {
+        Showing page {{ page() }} of {{ totalPages() }} · {{ total() }} total
+      } @else {
+        No servers to show
+      }
+    </span>
+    <label class="page-size">
+      Per page
+      <select [value]="pageSize()" (change)="onPageSizeChange($event)">
+        @for (size of pageSizes; track size) {
+          <option [value]="size">{{ size }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (listLoading()) {
+    <p class="state">Loading servers…</p>
+  } @else if (servers().length === 0) {
+    <p class="state">No servers found. Import an Excel file to get started.</p>
+  } @else {
+    <ul class="cards">
+      @for (server of servers(); track server.id) {
+        <li class="card">
+          <div class="card-main">
+            <h3 class="card-title">{{ server.model.manufacturer }} {{ server.model.name }}</h3>
+            <dl class="specs">
+              <div class="spec">
+                <dt>RAM</dt>
+                <dd>{{ formatCapacity(server.ram.capacityGb) }} {{ server.ram.type }}</dd>
+              </div>
+              <div class="spec">
+                <dt>Storage</dt>
+                <dd>
+                  @for (disk of server.storage.disks; track $index) {
+                    <span class="disk">{{ disk.quantity }} × {{ formatCapacity(disk.capacityGb) }} {{ disk.type }}</span>
+                  }
+                  <span class="total">{{ formatCapacity(server.storage.totalGb) }} total</span>
+                </dd>
+              </div>
+              <div class="spec">
+                <dt>Location</dt>
+                <dd>{{ locationLabel(server) }}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="card-price">
+            <span class="price">{{ server.currency.symbol }}{{ server.price }}</span>
+            <span class="price-note">per month</span>
+          </div>
+        </li>
+      }
+    </ul>
+
+    <nav class="pager" aria-label="Pagination">
+      <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() <= 1">Previous</button>
+      <span class="pager-status">Page {{ page() }} of {{ totalPages() || 1 }}</span>
+      <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() >= totalPages()">Next</button>
+    </nav>
+  }
 </section>

@@ -19,9 +19,11 @@ security:
             entry_point: App\Security\JwtAuthenticator
             custom_authenticators:
                 - App\Security\JwtAuthenticator
+                - App\Security\ApiKeyAuthenticator
 
     access_control:
         - { path: ^/api/auth/login, roles: PUBLIC_ACCESS }
+        - { path: ^/api/servers$, methods: [GET], roles: [ROLE_ADMIN, ROLE_API] }
         - { path: ^/api, roles: ROLE_ADMIN }
 
 when@test:
