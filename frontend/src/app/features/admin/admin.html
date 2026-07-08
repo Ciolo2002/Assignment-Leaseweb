@@ -1,0 +1,18 @@
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">LW</span>
+    <span class="brand-name">Leaseweb Admin</span>
+  </div>
+
+  <div class="account">
+    @if (email) {
+      <span class="account-email">{{ email }}</span>
+    }
+    <button type="button" class="logout" (click)="logout()">Sign out</button>
+  </div>
+</header>
+
+<main class="content">
+  <h1>Welcome back</h1>
+  <p>You are signed in to the admin console. The server list and filters will live here.</p>
+</main>

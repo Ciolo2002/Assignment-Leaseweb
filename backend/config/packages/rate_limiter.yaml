@@ -1,0 +1,8 @@
+framework:
+    rate_limiter:
+        login:
+            policy: 'sliding_window'
+            limit: 5
+            interval: '15 minutes'
+            cache_pool: 'cache.app'
+            lock_factory: null
