@@ -1,0 +1,17 @@
+:host {
+  --ink: #0f172a;
+  --muted: #64748b;
+
+  display: block;
+  color: var(--ink);
+}
+
+.placeholder h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.6rem;
+}
+
+.placeholder p {
+  margin: 0;
+  color: var(--muted);
+}

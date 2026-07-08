@@ -1,0 +1,96 @@
+<section class="page">
+  <header class="page-head">
+    <h1>API keys</h1>
+    <p>
+      Generate keys for programmatic access to the API. A key is shown only once, right after you
+      create it — store it somewhere safe.
+    </p>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="alert" role="alert">{{ errorMessage() }}</div>
+  }
+
+  @if (createdKey(); as created) {
+    <div class="reveal" role="status">
+      <div class="reveal-head">
+        <div>
+          <strong>Key “{{ created.name }}” created</strong>
+          <span class="reveal-note">Copy it now — you won’t be able to see it again.</span>
+        </div>
+        <button type="button" class="icon-btn" (click)="dismissCreated()" aria-label="Dismiss">
+          ✕
+        </button>
+      </div>
+      <div class="token-row">
+        <code class="token">{{ revealed() ? created.token : maskedToken() }}</code>
+        <button type="button" class="ghost-btn" (click)="toggleReveal()"
+          [attr.aria-pressed]="revealed()">
+          {{ revealed() ? 'Hide' : 'Show' }}
+        </button>
+        <button type="button" class="ghost-btn" (click)="copyToken()">
+          {{ copied() ? 'Copied' : 'Copy' }}
+        </button>
+      </div>
+    </div>
+  }
+
+  <form class="create" [formGroup]="form" (ngSubmit)="create()" novalidate>
+    <label class="field">
+      <span class="field-label">Key name</span>
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="e.g. Billing integration"
+        [class.invalid]="form.controls.name.touched && form.controls.name.invalid"
+      />
+    </label>
+    <button type="submit" class="primary" [disabled]="creating()">
+      @if (creating()) {
+        <span class="spinner" aria-hidden="true"></span><span>Generating…</span>
+      } @else {
+        <span>Generate key</span>
+      }
+    </button>
+  </form>
+
+  <div class="card">
+    @if (loading()) {
+      <p class="state">Loading keys…</p>
+    } @else if (keys().length === 0) {
+      <p class="state">No API keys yet. Generate your first one above.</p>
+    } @else {
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Key</th>
+            <th>Created</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (key of keys(); track key.id) {
+            <tr>
+              <td class="cell-name">{{ key.name }}</td>
+              <td>
+                <code class="prefix">{{ key.prefix }}<span class="mask">••••••••</span></code>
+              </td>
+              <td class="cell-date">{{ key.createdAt | date: 'medium' }}</td>
+              <td class="col-actions">
+                <button
+                  type="button"
+                  class="danger"
+                  (click)="remove(key)"
+                  [disabled]="deletingId() === key.id"
+                >
+                  {{ deletingId() === key.id ? 'Deleting…' : 'Delete' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</section>

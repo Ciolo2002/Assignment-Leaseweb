@@ -1,18 +1,49 @@
-<header class="topbar">
-  <div class="brand">
-    <span class="brand-mark">LW</span>
-    <span class="brand-name">Leaseweb Admin</span>
-  </div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">LW</span>
+      <span class="brand-name">Leaseweb Admin</span>
+    </div>
 
-  <div class="account">
-    @if (email) {
-      <span class="account-email">{{ email }}</span>
-    }
-    <button type="button" class="logout" (click)="logout()">Sign out</button>
-  </div>
-</header>
+    <nav class="nav">
+      <a routerLink="api-keys" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="7.5" cy="15.5" r="4.5" />
+            <path d="m10.9 12.1 8.6-8.6" />
+            <path d="M17 6l3 3" />
+          </svg>
+        </span>
+        <span>Api Keys</span>
+      </a>
+      <a routerLink="servers" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="7" rx="1.5" />
+            <rect x="3" y="13" width="18" height="7" rx="1.5" />
+            <path d="M7 7.5h.01" />
+            <path d="M7 16.5h.01" />
+          </svg>
+        </span>
+        <span>Servers</span>
+      </a>
+    </nav>
+  </aside>
 
-<main class="content">
-  <h1>Welcome back</h1>
-  <p>You are signed in to the admin console. The server list and filters will live here.</p>
-</main>
+  <div class="main">
+    <header class="topbar">
+      <div class="account">
+        @if (email) {
+          <span class="account-email">{{ email }}</span>
+        }
+        <button type="button" class="logout" (click)="logout()">Sign out</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
