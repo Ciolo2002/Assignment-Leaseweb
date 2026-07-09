@@ -78,6 +78,24 @@ class ServerRepository extends ServiceEntityRepository
         ];
     }
 
+    public function findOneWithRelations(int $id): ?Server
+    {
+        return $this->createQueryBuilder('s')
+            ->addSelect('model', 'manufacturer', 'ram', 'datacenter', 'city', 'currency', 'serverDisk', 'disk')
+            ->join('s.model', 'model')
+            ->join('model.manufacturer', 'manufacturer')
+            ->join('s.ram', 'ram')
+            ->join('s.datacenter', 'datacenter')
+            ->join('datacenter.city', 'city')
+            ->join('s.currency', 'currency')
+            ->leftJoin('s.disks', 'serverDisk')
+            ->leftJoin('serverDisk.disk', 'disk')
+            ->where('s.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     private function applyFilters(QueryBuilder $queryBuilder, ServerFilter $filter): void
     {
         $totalStorage = static fn (string $alias): string => sprintf(

@@ -25,9 +25,19 @@ class ServerController extends AbstractController
     ) {
     }
 
-    #[Route('', name: 'api_servers_list', methods: ['GET'])]
-    public function list(Request $request): JsonResponse
+    #[Route('/{id}', name: 'api_servers_list', requirements: ['id' => '\d+'], defaults: ['id' => null], methods: ['GET'])]
+    public function list(Request $request, ?int $id = null): JsonResponse
     {
+        if (null !== $id) {
+            $server = $this->servers->findOneWithRelations($id);
+
+            if (!$server instanceof Server) {
+                return $this->error('not_found', 'Server not found.', Response::HTTP_NOT_FOUND);
+            }
+
+            return new JsonResponse($this->present($server));
+        }
+
         $page = max(1, (int) $request->query->get('page', 1));
         $pageSize = $this->pageSize($request);
 
