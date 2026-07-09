@@ -59,7 +59,7 @@ needed. I can explain the codebase line by line.
 ## Architecture
 
 ```
-                          ┌──────────────────── docker ─────────────────────────┐
+                          ┌──────────────────── docker project ──────────────────┐
 Internet ── Caddy ────────┤  frontend  (nginx, :4200)   ← Angular build          │
  (:80/:443, TLS)          │  backend   (Apache/PHP, :80) ── db (MySQL, :3306)    │
    reverse proxy          └──────────────────────────────────────────────────────┘
