@@ -1,0 +1,189 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [ 7 0 R 9 0 R 11 0 R ] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4723 >>
+stream
+BT 0.060 0.090 0.160 rg /F2 23 Tf 1 0 0 1 56.00 776.00 Tm (Leaseweb Server API) Tj ET
+BT 0.580 0.640 0.720 rg /F1 12 Tf 1 0 0 1 56.00 752.00 Tm (Public API Reference) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 715.50 Tm (This document describes the public, read-only REST API for querying the Leaseweb) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 701.00 Tm (dedicated-server catalogue. It lists every endpoint that can be called with an API key) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 686.50 Tm (\(secret key\), together with its request parameters and the JSON it returns.) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 666.00 Tm (Base URL:) Tj ET
+0.960 0.970 0.985 rg 56.00 634.00 483.00 26.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 644.00 Tm (https://api.assignment.leaseweb.michaelsarto.com) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 611.50 Tm (All endpoints are served over HTTPS and respond with application/json.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 14 Tf 1 0 0 1 56.00 579.50 Tm (Authentication - Bearer token) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 547.00 Tm (The public endpoints are authenticated with an API key sent as a bearer token. Send it) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 532.50 Tm (in the Authorization header on every request:) Tj ET
+0.960 0.970 0.985 rg 56.00 500.50 483.00 26.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 510.50 Tm (Authorization: Bearer lsw_1a2b3c...<64 hex characters>) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 478.00 Tm (Obtaining a key:) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 457.50 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 457.50 Tm (An administrator creates the key from the admin console, on the API keys page.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 440.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 440.00 Tm (The key is displayed only once, right after it is created. Only a hash of it is) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 425.50 Tm (stored on the server, so it can never be recovered later - keep it somewhere safe.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 408.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 408.00 Tm (A key has the form lsw_ followed by 64 hexadecimal characters.) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 386.50 Tm (What the key grants:) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 366.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 366.00 Tm (An API key carries the ROLE_API grant: read-only access to the four endpoints listed) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 351.50 Tm (below \(server list and detail, disk types, datacenters\).) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 334.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 334.00 Tm (Imports, deletions, the server count and API-key management are reserved to an) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 319.50 Tm (authenticated administrator session and cannot be reached with an API key.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 302.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 302.00 Tm (Requests issued from a signed-in admin console already use that admin session, so) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 287.50 Tm (they do not need an API key.) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 266.00 Tm (Example request:) Tj ET
+0.960 0.970 0.985 rg 56.00 222.00 483.00 38.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 244.00 Tm (curl -H "Authorization: Bearer lsw_1a2b3c..." \\) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 232.00 Tm (  "https://api.assignment.leaseweb.michaelsarto.com/api/servers?pageSize=10") Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 199.50 Tm (Authentication errors:) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 179.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 179.00 Tm (Missing or invalid token: 401 Unauthorized, body) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 164.50 Tm ({"error":"unauthorized","message":"..."}.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 147.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 147.00 Tm (Valid API key used on an admin-only endpoint: 403 Forbidden.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 14 Tf 1 0 0 1 56.00 114.00 Tm (Endpoints) Tj ET
+BT 0.580 0.640 0.720 rg /F1 8 Tf 1 0 0 1 56.00 34.00 Tm (Leaseweb Server API   -   Public API Reference   -   page 1 of 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 5473 >>
+stream
+BT 0.894 0.000 0.169 rg /F2 11.5 Tf 1 0 0 1 56.00 782.00 Tm (GET) Tj ET
+BT 0.060 0.090 0.160 rg /F3 11 Tf 1 0 0 1 96.00 782.00 Tm (/api/servers) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 750.50 Tm (Returns a paginated list of servers. Every query parameter is optional; parameters are) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 736.00 Tm (combined with AND, while RAM and disk-type accept several comma-separated values) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 721.50 Tm (combined with OR.) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 701.00 Tm (Query parameters:) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 680.50 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 680.50 Tm (page - page number, starting at 1. Default: 1.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 663.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 663.00 Tm (pageSize - items per page; one of 10, 20, 50, 100. Default: 20.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 645.50 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 645.50 Tm (storageMin - minimum total storage in GB, summed across the server's disks.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 628.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 628.00 Tm (storageMax - maximum total storage in GB.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 610.50 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 610.50 Tm (ram - RAM sizes in GB, comma-separated. Example: ram=64,128.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 593.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 593.00 Tm (diskType - disk types, comma-separated. Example: diskType=SSD,SAS.) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 575.50 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 575.50 Tm (datacenter - datacenter id \(see GET /api/datacenters\).) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 554.00 Tm (Example request:) Tj ET
+0.960 0.970 0.985 rg 56.00 522.00 483.00 26.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 532.00 Tm (GET /api/servers?page=1&pageSize=20&ram=128&diskType=SSD) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 499.50 Tm (Example response \(200\):) Tj ET
+0.960 0.970 0.985 rg 56.00 143.50 483.00 350.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 477.50 Tm ({) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 465.50 Tm (  "data": [) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 453.50 Tm (    {) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 441.50 Tm (      "id": 42,) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 429.50 Tm (      "model": {) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 417.50 Tm (        "manufacturer": "Dell",) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 405.50 Tm (        "name": "PowerEdge R740",) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 393.50 Tm (        "code": "R740") Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 381.50 Tm (      },) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 369.50 Tm (      "ram": { "capacityGb": 128, "type": "DDR4" },) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 357.50 Tm (      "storage": {) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 345.50 Tm (        "totalGb": 1920,) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 333.50 Tm (        "disks": [) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 321.50 Tm (          { "quantity": 4, "capacityGb": 480, "type": "SSD" }) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 309.50 Tm (        ]) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 297.50 Tm (      },) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 285.50 Tm (      "datacenter": {) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 273.50 Tm (        "id": 3, "code": 1,) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 261.50 Tm (        "city": { "code": "AMS", "name": "Amsterdam" }) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 249.50 Tm (      },) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 237.50 Tm (      "price": "189.00",) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 225.50 Tm (      "currency": { "symbol": "Ä", "iso": "EUR" }) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 213.50 Tm (    }) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 201.50 Tm (  ],) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 189.50 Tm (  "pagination": {) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 177.50 Tm (    "page": 1, "pageSize": 20, "total": 1, "totalPages": 1) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 165.50 Tm (  }) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 153.50 Tm (}) Tj ET
+BT 0.894 0.000 0.169 rg /F2 11.5 Tf 1 0 0 1 56.00 115.50 Tm (GET) Tj ET
+BT 0.060 0.090 0.160 rg /F3 11 Tf 1 0 0 1 96.00 115.50 Tm (/api/servers/{id}) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 84.00 Tm (Returns a single server by its numeric id, in the same shape as one entry of the list) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 69.50 Tm (above. Responds 404 when the id does not exist.) Tj ET
+BT 0.580 0.640 0.720 rg /F1 8 Tf 1 0 0 1 56.00 34.00 Tm (Leaseweb Server API   -   Public API Reference   -   page 2 of 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2457 >>
+stream
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 787.50 Tm (Path parameter:) Tj ET
+BT 0.894 0.000 0.169 rg /F2 10.5 Tf 1 0 0 1 64.00 767.00 Tm (-) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 78.00 767.00 Tm (id - numeric server id.) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 745.50 Tm (Example request:) Tj ET
+0.960 0.970 0.985 rg 56.00 713.50 483.00 26.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 723.50 Tm (GET /api/servers/42) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 691.00 Tm (Not-found response \(404\):) Tj ET
+0.960 0.970 0.985 rg 56.00 659.00 483.00 26.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 669.00 Tm ({ "error": "not_found", "message": "Server not found." }) Tj ET
+BT 0.894 0.000 0.169 rg /F2 11.5 Tf 1 0 0 1 56.00 631.00 Tm (GET) Tj ET
+BT 0.060 0.090 0.160 rg /F3 11 Tf 1 0 0 1 96.00 631.00 Tm (/api/disk-types) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 599.50 Tm (Returns the distinct disk types, sorted alphabetically. Handy to populate the diskType) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 585.00 Tm (filter of GET /api/servers.) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 564.50 Tm (Example response \(200\):) Tj ET
+0.960 0.970 0.985 rg 56.00 532.50 483.00 26.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 542.50 Tm ([ "NVMe", "SAS", "SATA", "SSD" ]) Tj ET
+BT 0.894 0.000 0.169 rg /F2 11.5 Tf 1 0 0 1 56.00 504.50 Tm (GET) Tj ET
+BT 0.060 0.090 0.160 rg /F3 11 Tf 1 0 0 1 96.00 504.50 Tm (/api/datacenters) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 473.00 Tm (Returns the available datacenters, each with a human-readable label. Use the id to) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 458.50 Tm (filter the server list through the datacenter parameter.) Tj ET
+BT 0.060 0.090 0.160 rg /F1 10.5 Tf 1 0 0 1 56.00 438.00 Tm (Example response \(200\):) Tj ET
+0.960 0.970 0.985 rg 56.00 370.00 483.00 62.00 re f
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 416.00 Tm ([) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 404.00 Tm (  { "id": 1, "label": "Amsterdam AMS-01" },) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 392.00 Tm (  { "id": 2, "label": "Frankfurt FRA-12" }) Tj ET
+BT 0.060 0.090 0.160 rg /F3 9.0 Tf 1 0 0 1 64.00 380.00 Tm (]) Tj ET
+BT 0.580 0.640 0.720 rg /F1 8 Tf 1 0 0 1 56.00 34.00 Tm (Leaseweb Server API   -   Public API Reference   -   page 3 of 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000136 00000 n 
+0000000233 00000 n 
+0000000335 00000 n 
+0000000430 00000 n 
+0000005205 00000 n 
+0000005351 00000 n 
+0000010876 00000 n 
+0000011022 00000 n 
+0000013532 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+13680
+%%EOF
