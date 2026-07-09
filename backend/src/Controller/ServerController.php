@@ -51,10 +51,18 @@ class ServerController extends AbstractController
         return new JsonResponse(['count' => $this->servers->count([])]);
     }
 
-    #[Route('', name: 'api_servers_delete_all', methods: ['DELETE'])]
-    public function deleteAll(): JsonResponse
+    #[Route('/{id}', name: 'api_servers_delete', requirements: ['id' => '\d+'], defaults: ['id' => null], methods: ['DELETE'])]
+    public function delete(?int $id = null): JsonResponse
     {
-        return new JsonResponse(['deleted' => $this->servers->deleteAll()]);
+        if (null === $id) {
+            return new JsonResponse(['deleted' => $this->servers->deleteAll()]);
+        }
+
+        if (!$this->servers->deleteById($id)) {
+            return $this->error('not_found', 'Server not found.', Response::HTTP_NOT_FOUND);
+        }
+
+        return new JsonResponse(['deleted' => 1]);
     }
 
     #[Route('/import', name: 'api_servers_import', methods: ['POST'])]

@@ -35,6 +35,7 @@ export class Servers {
   protected readonly total = signal(0);
   protected readonly totalPages = signal(0);
   protected readonly pageSizes = [10, 20, 50, 100];
+  protected readonly deletingId = signal<number | null>(null);
 
   protected readonly diskTypes = signal<string[]>([]);
   protected readonly datacenters = signal<DatacenterOption[]>([]);
@@ -107,6 +108,28 @@ export class Servers {
     const code = String(server.datacenter.code).padStart(2, '0');
 
     return `${server.datacenter.city.name} · ${server.datacenter.city.code}-${code}`;
+  }
+
+  protected deleteServer(server: ServerCard): void {
+    if (this.deletingId() !== null) {
+      return;
+    }
+    if (!window.confirm(`Delete "${server.model.manufacturer} ${server.model.name}"?`)) {
+      return;
+    }
+
+    this.deletingId.set(server.id);
+    this.errorMessage.set(null);
+    this.service.deleteOne(server.id).subscribe({
+      next: () => {
+        this.deletingId.set(null);
+        this.reload();
+      },
+      error: (error: HttpErrorResponse) => {
+        this.deletingId.set(null);
+        this.errorMessage.set(this.describeError(error));
+      },
+    });
   }
 
   private reload(): void {

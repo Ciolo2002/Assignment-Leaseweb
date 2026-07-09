@@ -102,6 +102,10 @@ export class ServersService {
     return this.http.delete<DeleteResult>(this.baseUrl);
   }
 
+  deleteOne(id: number): Observable<DeleteResult> {
+    return this.http.delete<DeleteResult>(`${this.baseUrl}/${id}`);
+  }
+
   import(file: File): Observable<ImportResult> {
     const form = new FormData();
     form.append('file', file);

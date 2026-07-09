@@ -32,6 +32,24 @@ class ServerRepository extends ServiceEntityRepository
     }
 
     /**
+     * Removes a single server with its disks. Returns false when no server had
+     * the given id.
+     */
+    public function deleteById(int $id): bool
+    {
+        $entityManager = $this->getEntityManager();
+        $entityManager->createQuery('DELETE FROM App\Entity\ServerDisk sd WHERE sd.server = :id')
+            ->setParameter('id', $id)
+            ->execute();
+
+        $deleted = (int) $entityManager->createQuery('DELETE FROM App\Entity\Server s WHERE s.id = :id')
+            ->setParameter('id', $id)
+            ->execute();
+
+        return $deleted > 0;
+    }
+
+    /**
      * @return array{items: Server[], total: int}
      */
     public function findPage(ServerFilter $filter, int $page, int $pageSize): array
