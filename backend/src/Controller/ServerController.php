@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Server;
-use App\Import\ServerImporter;
+use App\Import\ServerImporterInterface;
 use App\Repository\ServerRepository;
 use App\Server\ServerFilter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -21,7 +21,7 @@ class ServerController extends AbstractController
 
     public function __construct(
         private readonly ServerRepository $servers,
-        private readonly ServerImporter $importer,
+        private readonly ServerImporterInterface $importer,
     ) {
     }
 

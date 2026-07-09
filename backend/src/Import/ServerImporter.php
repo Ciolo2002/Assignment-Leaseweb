@@ -20,7 +20,7 @@ use OpenSpout\Reader\XLSX\Reader;
  * resolved through in-memory caches so each distinct value is stored only once.
  * A row that cannot be parsed is skipped and reported; the rest still import.
  */
-final class ServerImporter
+final class ServerImporter implements ServerImporterInterface
 {
     /** @var array<string, Manufacturer> */
     private array $manufacturers = [];
