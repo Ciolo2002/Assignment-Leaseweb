@@ -1,6 +1,6 @@
 # Angular frontend — multi-stage.
 #   dev  : ng serve on 4200, code mounted from host
-#   test : Karma/Jasmine with headless Chromium
+#   test : Jest in jsdom (no browser)
 #   build: ng build (production)
 #   prod : nginx serving the build on port 4200 (same port Caddy expects),
 #          only built if "test" succeeded
@@ -19,19 +19,9 @@ CMD ["sh", "-c", "npm install && npm start"]
 
 # ---------- TEST ----------
 FROM deps AS test
-# chromium in a bare container needs: --no-sandbox (runs as root), a
-# /etc/machine-id and a system D-Bus daemon (it crashes on startup otherwise)
-RUN apt-get update && apt-get install -y --no-install-recommends chromium dbus \
-    && dbus-uuidgen > /etc/machine-id \
-    && rm -rf /var/lib/apt/lists/* \
-    && printf '#!/bin/sh\nexec /usr/bin/chromium --no-sandbox --headless --disable-gpu --disable-dev-shm-usage --disable-software-rasterizer --disable-extensions --disable-crash-reporter --disable-breakpad "$@"\n' \
-       > /usr/local/bin/chrome-nosandbox \
-    && chmod +x /usr/local/bin/chrome-nosandbox
-ENV CHROME_BIN=/usr/local/bin/chrome-nosandbox
+# Jest runs the unit tests in jsdom, so no browser or display server is needed.
 COPY frontend/ ./
-RUN mkdir -p /run/dbus \
-    && dbus-daemon --system --fork \
-    && npm test -- --watch=false --browsers=ChromeHeadless
+RUN npm test
 
 # ---------- BUILD ----------
 FROM deps AS build
