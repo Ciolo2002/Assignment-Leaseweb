@@ -1,10 +1,15 @@
 <section class="page">
   <header class="page-head">
-    <h1>API keys</h1>
-    <p>
-      Generate keys for programmatic access to the API. A key is shown only once, right after you
-      create it — store it somewhere safe.
-    </p>
+    <div>
+      <h1>API keys</h1>
+      <p>
+        Generate keys for programmatic access to the API. A key is shown only once, right after you
+        create it — store it somewhere safe.
+      </p>
+    </div>
+    <a class="docs-btn" href="/leaseweb-server-api.pdf" download="leaseweb-server-api.pdf">
+      Download API docs (PDF)
+    </a>
   </header>
 
   @if (errorMessage()) {
@@ -60,7 +65,8 @@
     } @else if (keys().length === 0) {
       <p class="state">No API keys yet. Generate your first one above.</p>
     } @else {
-      <table class="table">
+      <div class="table-scroll">
+        <table class="table">
         <thead>
           <tr>
             <th>Name</th>
@@ -91,6 +97,7 @@
           }
         </tbody>
       </table>
+      </div>
     }
   </div>
 </section>

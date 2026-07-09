@@ -13,9 +13,45 @@
   max-width: 860px;
 }
 
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
 .page-head h1 {
   margin: 0 0 0.35rem;
   font-size: 1.6rem;
+}
+
+.docs-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.docs-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.docs-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .page-head p {
@@ -166,6 +202,11 @@
   overflow: hidden;
 }
 
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .state {
   margin: 0;
   padding: 2rem 1.25rem;
@@ -176,6 +217,7 @@
 
 .table {
   width: 100%;
+  min-width: 520px;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
@@ -261,5 +303,21 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .create {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primary {
+    justify-content: center;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.7rem 0.75rem;
   }
 }
